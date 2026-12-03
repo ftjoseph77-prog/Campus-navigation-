@@ -1,6 +1,6 @@
 // CAMPUS DATA - AJIET Campus Navigator
 // Places with lat/lon = REAL GPS positions (copy from Google Maps / GPS Map Camera).
-// Places with x,y     = SAMPLE positions (metres EAST / NORTH of the origin). Replace them with lat/lon.
+// Places with x,y     = SAMPLE positions. None left: all sample places are parked under PENDING until real GPS is known.
 // To make a place real: delete its x,y and write lat and lon instead.
 // To add a place: add one line in "places", then add its walking links in "edges".
 const CAMPUS = {
@@ -11,17 +11,12 @@ const CAMPUS = {
     { id: "gate", name: "Main Gate", lat: 12.916529, lon: 74.83091, photo: "photos/gate.jpg" },  // REAL (GPS photo, 3 Dec 2026)
     { id: "parking", name: "Parking (Two-wheelers)", lat: 12.915448, lon: 74.828516 },  // REAL
     { id: "canteen", name: "Canteen (2nd Floor)", floor: 2, lat: 12.915296, lon: 74.828914, photo: "photos/canteen.jpg" },  // REAL
-    { id: "admin", name: "Admin Block", x: 40, y: 60 },             // SAMPLE
-    { id: "aud", name: "Auditorium", x: -40, y: 90 },               // SAMPLE
     { id: "lib", name: "Library & Information Centre (A-020)", floor: 0, lat: 12.915373, lon: 74.828877 },  // REAL
     { id: "cse", name: "CSE Department (3rd Floor)", floor: 3, lat: 12.915188, lon: 74.828766, photo: "photos/cse.jpg" },  // REAL
     { id: "ece", name: "ECE Department (2nd Floor)", floor: 2, lat: 12.91528, lon: 74.829105, photo: "photos/ece.jpg" },  // REAL
-    { id: "aiml", name: "AIML Department", x: 110, y: 100 },        // SAMPLE
     { id: "mech", name: "Mechanical Department (B-204, Block B, 2nd Floor)", floor: 2, lat: 12.914815, lon: 74.828578, photo: "photos/mech.jpg" },  // REAL
     { id: "civil", name: "Civil Department (B-301, Block B, 3rd Floor)", floor: 3, lat: 12.914777, lon: 74.828763, photo: "photos/civil.jpg" },  // REAL
-    { id: "ground", name: "Sports Ground", x: 210, y: 10 },         // SAMPLE
     { id: "hostel", name: "Boys Hostel", lat: 12.915812, lon: 74.829925 },  // REAL
-    { id: "girlshostel", name: "Girls Hostel", x: 40, y: -40 },      // SAMPLE - need real lat/lon
     // ---- REAL GPS: Main building, GROUND FLOOR (from GPS Map Camera photos, 3 Dec 2026) ----
     { id: "entrance", name: "Main Building Entrance (Steps)", lat: 12.915346, lon: 74.828536 },
     { id: "lobby", name: "Entrance Lobby (Security)", lat: 12.915386, lon: 74.828786 },
@@ -62,14 +57,19 @@ const CAMPUS = {
     // Add more places here, e.g.:
     // { id: "girlshostel", name: "Girls Hostel", lat: 12.xxxxxx, lon: 74.xxxxxx },
   ],
+  // ---- PENDING: no real GPS yet, so NOT shown on the map or used for routes. ----
+  // To add one: copy its line into "places" above with real lat/lon, then add its walking links in "edges".
+  //   { id: "admin", name: "Admin Block", lat: 12.xxxxxx, lon: 74.xxxxxx },
+  //   { id: "aud", name: "Auditorium", lat: 12.xxxxxx, lon: 74.xxxxxx },
+  //   { id: "aiml", name: "AIML Department", lat: 12.xxxxxx, lon: 74.xxxxxx },
+  //   { id: "ground", name: "Sports Ground", lat: 12.xxxxxx, lon: 74.xxxxxx },
+  //   { id: "girlshostel", name: "Girls Hostel", lat: 12.xxxxxx, lon: 74.xxxxxx },
+  //   (also missing: Admission Centre)
   // Walkable paths between places
   edges: [
-    ["gate", "parking"], ["gate", "admin"], ["gate", "canteen"], ["admin", "aud"],
-    ["admin", "lib"], ["admin", "mech"], ["lib", "cse"], ["canteen", "cse"],
-    ["cse", "ece"], ["cse", "civil"], ["ece", "mech"], ["ece", "hostel"],
-    ["civil", "ground"], ["civil", "hostel"], ["canteen", "ground"],
-    ["lib", "aiml"], ["aiml", "ece"],
-    ["hostel", "girlshostel"],
+    // Entrance side and block links (only real places)
+    ["lib", "cse"], ["canteen", "cse"], ["cse", "ece"], ["cse", "civil"], ["ece", "mech"],
+    ["gate", "hostel"],
     // Ground floor of the main building (walking links)
     ["parking", "entrance"], ["entrance", "corridor"], ["entrance", "lobby"], ["lobby", "academic"],
     ["corridor", "evlab"], ["evlab", "swlab1"], ["evlab", "exam"], ["swlab1", "exam"], ["swlab1", "academic"],
@@ -105,7 +105,8 @@ CAMPUS.places.forEach(p => {
   CAMPUS.byId = byId;
   const adj = {};
   CAMPUS.edges.forEach(([a, b]) => {
-    const d = Math.hypot(byId[a].x - byId[b].x, byId[a].y - byId[b].y);
+    const d = Math.hypot(byId[a].x - byId[b].x, byId[a].y - byId[b].y)
+      + 15 * Math.abs((byId[a].floor || 0) - (byId[b].floor || 0)); // stairs: 15 m per floor
     (adj[a] = adj[a] || []).push([b, d]);
     (adj[b] = adj[b] || []).push([a, d]);
   });
