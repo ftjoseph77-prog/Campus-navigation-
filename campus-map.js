@@ -1,156 +1,220 @@
-// CAMPUS DATA - AJIET Campus Navigator
-// Places with lat/lon = REAL GPS positions (copy from Google Maps / GPS Map Camera).
-// Places with x,y     = SAMPLE positions. None left: all sample places are parked under PENDING until real GPS is known.
-// To make a place real: delete its x,y and write lat and lon instead.
-// To add a place: add one line in "places", then add its walking links in "edges".
-const CAMPUS = {
-  name: "AJIET Campus Navigator",
-  // PLACEHOLDER origin = Boys Hostel for now. Change to the real Main Gate lat/lon when you have it.
-  origin: { lat: 12.915812, lon: 74.829925 },
-  places: [
-    { id: "gate", name: "Main Gate", lat: 12.916529, lon: 74.83091, photo: "photos/gate.jpg" },  // REAL (GPS photo, 3 Dec 2026)
-    { id: "parking", name: "Parking (Two-wheelers)", lat: 12.915448, lon: 74.828516 },  // REAL
-    { id: "canteen", name: "Canteen (2nd Floor)", floor: 2, lat: 12.915296, lon: 74.828914, photo: "photos/canteen.jpg" },  // REAL
-    { id: "lib", name: "Library & Information Centre (A-020)", floor: 0, lat: 12.915373, lon: 74.828877 },  // REAL
-    { id: "cse", name: "CSE Department (3rd Floor)", floor: 3, lat: 12.915188, lon: 74.828766, photo: "photos/cse.jpg" },  // REAL
-    { id: "ece", name: "ECE Department (2nd Floor)", floor: 2, lat: 12.91528, lon: 74.829105, photo: "photos/ece.jpg" },  // REAL
-    { id: "mech", name: "Mechanical Department (B-204, Block B, 2nd Floor)", floor: 2, lat: 12.914815, lon: 74.828578, photo: "photos/mech.jpg" },  // REAL
-    { id: "civil", name: "Civil Department (B-301, Block B, 3rd Floor)", floor: 3, lat: 12.914777, lon: 74.828763, photo: "photos/civil.jpg" },  // REAL
-    { id: "hostel", name: "Boys Hostel", lat: 12.915812, lon: 74.829925 },  // REAL
-    // ---- REAL GPS: Main building, GROUND FLOOR (from GPS Map Camera photos, 3 Dec 2026) ----
-    { id: "entrance", name: "Main Building Entrance (Steps)", lat: 12.915346, lon: 74.828536 },
-    { id: "lobby", name: "Entrance Lobby (Security)", lat: 12.915386, lon: 74.828786 },
-    { id: "corridor", name: "Ground Floor Corridor", lat: 12.915279, lon: 74.828522 },
-    { id: "principal", name: "Principal's Office (A-001)", floor: 0, lat: 12.915237, lon: 74.828885 },
-    { id: "seminar1", name: "Seminar Hall - 1 (1st Floor)", floor: 1, lat: 12.915195, lon: 74.828919 },
-    { id: "chem", name: "Department of Chemistry (1st Floor)", floor: 1, lat: 12.915216, lon: 74.828951 },
-    { id: "xerox", name: "Xerox / Print (A-019)", floor: 0, lat: 12.915334, lon: 74.828888 },
-    { id: "academic", name: "Academic Section (A-003)", floor: 0, lat: 12.915224, lon: 74.828782 },
-    { id: "swlab1", name: "Software Lab - 1", lat: 12.915226, lon: 74.828652 },
-    { id: "exam", name: "Examination Section", floor: 0, lat: 12.915198, lon: 74.828658 },
-    { id: "evlab", name: "CAED Lab (Engineering Visualization)", floor: 0, lat: 12.915209, lon: 74.828633 },
-    { id: "placement", name: "Training & Placement Department (Ground Floor)", floor: 0, lat: 12.915429, lon: 74.828312 },
-    { id: "vtuext", name: "VTU Extension Centre (A-013)", lat: 12.915029, lon: 74.828268 },
-    { id: "stationary", name: "Stationary", lat: 12.915171, lon: 74.828232 },
-    { id: "vtudig", name: "VTU Digital Valuation Centre", floor: 0, lat: 12.915138, lon: 74.828226 },
-    { id: "account", name: "Account Section", lat: 12.915133, lon: 74.82824 },
-    // ---- REAL GPS: upper floors and departments (GPS Map Camera photos, 3 Dec 2026) ----
-    { id: "math", name: "Department of Mathematics (1st Floor)", floor: 1, lat: 12.915172, lon: 74.828475, photo: "photos/math.jpg" },
-    { id: "physics", name: "Department of Physics (2nd Floor)", floor: 2, lat: 12.915179, lon: 74.828569, photo: "photos/physics.jpg" },
-    { id: "cplab", name: "Computer Programming Laboratory (2nd Floor)", floor: 2, lat: 12.914678, lon: 74.82743, photo: "photos/cplab.jpg" },
-    { id: "analog", name: "Analog Circuit / Linear ICs Lab (ECE)", lat: 12.915042, lon: 74.828561, photo: "photos/analog.jpg" },
-    { id: "beelab", name: "Basic Electrical Engineering Lab", lat: 12.915048, lon: 74.828623, photo: "photos/beelab.jpg" },
-    { id: "declab", name: "Digital Electronics Lab / Radio Club (2nd Floor)", lat: 12.915086, lon: 74.828781, photo: "photos/declab.jpg" },
-    { id: "microp", name: "Microprocessor Lab (ECE, 3rd Floor)", floor: 3, lat: 12.915407, lon: 74.829128, photo: "photos/microp.jpg" },
-    { id: "sem2", name: "Seminar Hall - 2 (A-226)", floor: 2, lat: 12.915269, lon: 74.829119, photo: "photos/sem2.jpg" },
-    { id: "aids", name: "Dept. of Artificial Intelligence & Data Science (3rd Floor)", floor: 3, lat: 12.915346, lon: 74.829008, photo: "photos/aids.jpg" },
-    { id: "interview", name: "Placement Interview Room (A-302)", floor: 3, lat: 12.915193, lon: 74.828723 },
-    // ---- REAL GPS: Block B + front view (GPS Map Camera photos, 3 Dec 2026) ----
-    { id: "aimllab", name: "AIML Lab (Block B, 2nd Floor)", floor: 2, lat: 12.91513, lon: 74.828811, photo: "photos/aimllab.jpg" },
-    { id: "geology", name: "Engineering Geology Laboratory (Block B, 1st Floor)", floor: 1, lat: 12.914739, lon: 74.828586, photo: "photos/geology.jpg" },
-    { id: "yoga", name: "Yoga Hall (B-313, Block B, 3rd Floor)", floor: 3, lat: 12.914838, lon: 74.828831, photo: "photos/yoga.jpg" },
-    { id: "mba", name: "Department of MBA (Block B, 4th Floor)", floor: 4, lat: 12.914733, lon: 74.828517, photo: "photos/mba.jpg" },
-    { id: "semb405", name: "Seminar Hall (B-405, Block B, 4th Floor)", floor: 4, lat: 12.914723, lon: 74.828479, photo: "photos/semb405.jpg" },
-    { id: "mca", name: "MCA Staff Room (Block B, 4th Floor)", floor: 4, lat: 12.914703, lon: 74.828596, photo: "photos/mca.jpg" },
-    { id: "frontview", name: "College Front View (Main Building)", lat: 12.91571, lon: 74.829006, photo: "photos/frontview.jpg" },
-    // "photo" = signboard photo (folder: photos/). 
-    // Add more places here, e.g.:
-    // { id: "girlshostel", name: "Girls Hostel", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  ],
-  // ---- PENDING: no real GPS yet, so NOT shown on the map or used for routes. ----
-  // To add one: copy its line into "places" above with real lat/lon, then add its walking links in "edges".
-  //   { id: "admin", name: "Admin Block", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  //   { id: "aud", name: "Auditorium", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  //   { id: "aiml", name: "AIML Department", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  //   { id: "ground", name: "Sports Ground", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  //   { id: "girlshostel", name: "Girls Hostel", lat: 12.xxxxxx, lon: 74.xxxxxx },
-  //   (also missing: Admission Centre)
-  // Walkable paths between places
-  edges: [
-    // Entrance side and block links (only real places)
-    ["lib", "cse"], ["canteen", "cse"], ["cse", "ece"], ["cse", "civil"], ["ece", "mech"],
-    ["gate", "hostel"],
-    // Ground floor of the main building (walking links)
-    ["parking", "entrance"], ["entrance", "corridor"], ["entrance", "lobby"], ["lobby", "academic"],
-    ["corridor", "evlab"], ["evlab", "swlab1"], ["evlab", "exam"], ["swlab1", "exam"], ["swlab1", "academic"],
-    ["academic", "principal"], ["principal", "seminar1"], ["seminar1", "chem"], ["principal", "xerox"], ["xerox", "lib"],
-    ["corridor", "placement"], ["placement", "vtuext"], ["placement", "stationary"], ["vtuext", "stationary"],
-    ["stationary", "vtudig"], ["vtudig", "account"], ["principal", "cse"],
-    // Ground floor: Maths, Physics and Canteen
-    ["corridor", "math"], ["corridor", "physics"], ["math", "physics"], ["canteen", "xerox"],
-    // 2nd floor (ECE side) - assumed corridor links
-    ["ece", "sem2"], ["sem2", "microp"], ["ece", "aids"], ["aids", "declab"], ["declab", "beelab"], ["beelab", "analog"],
-    // 3rd floor
-    ["cse", "interview"],
-    // Computer Programming Lab is in a separate wing - assumed link, check on site
-    ["cplab", "vtudig"],
-    // Block B (assumed links - check on site) and front view
-    ["corridor", "geology"], ["geology", "mech"], ["mech", "civil"], ["civil", "yoga"], ["yoga", "mba"],
-    ["mba", "semb405"], ["mba", "mca"], ["semb405", "mca"], ["declab", "aimllab"],
-    ["frontview", "lobby"], ["frontview", "parking"], ["gate", "frontview"]
-  ]
-};
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJIET Campus Map</title>
+<style>
+:root{--maroon:#8b1a2b;--teal:#14a38b;--bg:#f4f1ee;--ink:#1d1d1f;--mut:#6b6b70;--line:#d8d3ce}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+select{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--line);font-size:15px;background:#fff}
+button{border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;color:#fff;background:var(--teal)}
+button.alt{background:var(--maroon)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;padding-bottom:2px}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 13px;border-radius:99px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+#mapbox{position:relative;background:#eaf0ee;border-radius:16px;overflow:hidden;touch-action:none;height:58vh;min-height:320px;border:1px solid var(--line)}
+svg{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;padding:0;font-size:20px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 4px #0002}
+#card{display:none;margin-top:10px;background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line);gap:12px}
+#card.show{display:flex}
+#card img{width:92px;height:122px;object-fit:cover;border-radius:10px;flex:none}
+#card h3{margin:0 0 2px;font-size:16px}
+#card p{margin:0 0 10px;color:var(--mut);font-size:13px}
+#card .b{display:flex;gap:8px;flex-wrap:wrap}
+#card button{padding:8px 12px;font-size:13px}
+#res{margin-top:10px;background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);display:none}
+#res h2{margin:0 0 8px;color:var(--maroon);font-size:19px}
+#res ol{margin:0;padding-left:20px;line-height:1.5}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row"><select id="from"></select><select id="to"></select></div>
+  <div class="row"><button id="go">Find route</button><button id="swap" class="alt">Swap</button></div>
+  <div class="chips" id="chips"></div>
+  <div id="mapbox">
+    <svg id="svg"></svg>
+    <div class="zoom"><button id="zi">+</button><button id="zo">−</button><button id="fit" style="font-size:13px">Fit</button></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="card"></div>
+  <div id="res"></div>
+</div>
+<script src="campus-map.js"></script>
+<script>
+const C = CAMPUS, P = C.places, NS = 'http://www.w3.org/2000/svg';
+const FL = [['all', 'All'], [0, 'Ground'], [1, '1st'], [2, '2nd'], [3, '3rd'], [4, '4th']];
+const COL = ['#6d6d75', '#c47f00', '#14a38b', '#2d6cdf', '#8b1a2b'];
+const fl = p => p.floor || 0;
+const fname = p => ['Ground floor', '1st floor', '2nd floor', '3rd floor', '4th floor'][fl(p)];
+const short = n => n.replace(/\s*\(.*?\)/g, '');
+const svg = document.getElementById('svg');
+let vb = { x: 0, y: 0, w: 100, h: 100 }, floor = 'all', route = null, sel = null;
+const $ = id => document.getElementById(id);
+const sy = p => -p.y;
 
-// Convert real lat/lon places into x,y metres from the origin.
-CAMPUS.places.forEach(p => {
-  if (p.lat !== undefined) {
-    p.y = (p.lat - CAMPUS.origin.lat) * 111320;
-    p.x = (p.lon - CAMPUS.origin.lon) * 111320 * Math.cos(CAMPUS.origin.lat * Math.PI / 180);
+// ---------- controls ----------
+const names = [...P].sort((a, b) => a.name.localeCompare(b.name));
+['from', 'to'].forEach(id => { $(id).innerHTML = names.map(p => `<option value="${p.id}">${p.name}</option>`).join(''); });
+$('from').value = 'gate'; $('to').value = 'lib';
+$('chips').innerHTML = FL.map(f => `<button class="chip${f[0] === 'all' ? ' on' : ''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+$('legend').innerHTML = COL.map((c, i) => `<span><i style="background:${c}"></i>${['Ground', '1st', '2nd', '3rd', '4th'][i]}</span>`).join('');
+$('chips').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  floor = b.dataset.f === 'all' ? 'all' : +b.dataset.f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  draw();
+};
+$('go').onclick = () => {
+  route = C.route($('from').value, $('to').value);
+  showRoute(); fitIds(route ? route.ids : null); draw();
+};
+$('swap').onclick = () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; $('go').onclick(); };
+$('fit').onclick = () => { fitIds(route ? route.ids : null); draw(); };
+$('zi').onclick = () => zoomAt(1.5, null);
+$('zo').onclick = () => zoomAt(1 / 1.5, null);
+
+// ---------- view helpers ----------
+function size() { const r = svg.getBoundingClientRect(); return { w: r.width || 360, h: r.height || 400, l: r.left, t: r.top }; }
+function fitIds(ids) {
+  let list = ids ? ids.map(i => C.byId[i]) : P;
+  if (!ids) { // main-building area: ignore far outliers (gate, hostel)
+    const med = a => [...a].sort((p, q) => p - q)[a.length >> 1], mx = med(P.map(p => p.x)), my = med(P.map(sy));
+    list = P.filter(p => Math.hypot(p.x - mx, sy(p) - my) < 130);
+  }
+  const xs = list.map(p => p.x), ys = list.map(sy);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = size(), pad = ids ? 55 : 25;
+  let w = Math.max(x1 - x0, 60) + pad * 2, h = Math.max(y1 - y0, 60) + pad * 2;
+  const k = Math.max(w / s.w, h / s.h);
+  w = k * s.w; h = k * s.h;
+  vb = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
+}
+function zoomAt(f, c) {
+  const s = size(), ppm = s.w / vb.w;
+  const cx = c ? vb.x + (c.x - s.l) / ppm : vb.x + vb.w / 2, cy = c ? vb.y + (c.y - s.t) / ppm : vb.y + vb.h / 2;
+  const nw = Math.min(Math.max(vb.w / f, 25), 1500), k = nw / vb.w;
+  const fx = c ? (c.x - s.l) / s.w : .5, fy = c ? (c.y - s.t) / s.h : .5;
+  vb = { x: cx - fx * nw, y: cy - fy * vb.h * k, w: nw, h: vb.h * k };
+  draw();
+}
+
+// ---------- drawing ----------
+function el(n, a, parent) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+function draw() {
+  svg.innerHTML = '';
+  const s = size(), ppm = s.w / vb.w, u = 1 / ppm;
+  svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const onRoute = new Set(route ? route.ids : []);
+  if (route) {
+    const pts = route.ids.map(i => `${C.byId[i].x},${sy(C.byId[i])}`).join(' ');
+    el('polyline', { points: pts, fill: 'none', stroke: '#fff', 'stroke-width': 8 * u, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    el('polyline', { points: pts, fill: 'none', stroke: '#14a38b', 'stroke-width': 4.5 * u, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  }
+  const shown = P.filter(p => floor === 'all' || fl(p) === floor || onRoute.has(p.id));
+  // dots
+  shown.forEach(p => {
+    const dim = floor !== 'all' && fl(p) !== floor;
+    const big = onRoute.has(p.id) || (sel && sel.id === p.id);
+    el('circle', { cx: p.x, cy: sy(p), r: (big ? 7 : 5) * u, fill: COL[fl(p)], stroke: '#fff', 'stroke-width': 1.8 * u, opacity: dim ? .35 : 1 });
+  });
+  if (route) {
+    const a = C.byId[route.ids[0]], b = C.byId[route.ids[route.ids.length - 1]];
+    el('circle', { cx: a.x, cy: sy(a), r: 10 * u, fill: 'none', stroke: '#14a38b', 'stroke-width': 3 * u });
+    el('circle', { cx: b.x, cy: sy(b), r: 10 * u, fill: 'none', stroke: '#8b1a2b', 'stroke-width': 3 * u });
+  }
+  // labels: start/end first, then route, then selected, then the rest; skip any that would overlap
+  const placed = [], ends = route ? [route.ids[0], route.ids[route.ids.length - 1]] : [];
+  const rank = p => ends.includes(p.id) ? 0 : onRoute.has(p.id) ? 1 : (sel && sel.id === p.id) ? 2 : 3;
+  [...shown].sort((p, q) => rank(p) - rank(q)).forEach(p => {
+    const t = short(p.name), w = t.length * 6.3 + 6, h = 15, r = rank(p) < 3;
+    const px = (p.x - vb.x) * ppm, py = (sy(p) - vb.y) * ppm;
+    const free = b => !placed.some(q => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0);
+    const right = { x0: px + 9, x1: px + 9 + w, y0: py - h / 2, y1: py + h / 2 };
+    const left = { x0: px - 9 - w, x1: px - 9, y0: py - h / 2, y1: py + h / 2 };
+    let box = null, anchor = 'start';
+    if (right.x1 < s.w - 2 && free(right)) box = right;
+    else if (left.x0 > 2 && free(left)) { box = left; anchor = 'end'; }
+    if (!box) return;
+    placed.push(box);
+    const x = p.x + (anchor === 'start' ? 9 : -9) * u, y = sy(p) + 4 * u;
+    const st = { x, y, 'text-anchor': anchor, 'font-size': 11.5 * u, 'font-weight': r ? 700 : 500, 'font-family': 'system-ui,sans-serif' };
+    el('text', { ...st, fill: 'none', stroke: '#eaf0ee', 'stroke-width': 3.2 * u, 'stroke-linejoin': 'round' }).textContent = t;
+    el('text', { ...st, fill: r ? '#8b1a2b' : '#2a2a2e' }).textContent = t;
+  });
+}
+
+// ---------- results + card ----------
+function showRoute() {
+  const r = $('res');
+  if (!route) { r.style.display = 'block'; r.innerHTML = '<h2>No route found</h2>'; return; }
+  const m = Math.round(route.dist), mins = Math.max(1, Math.round(m / 1.25 / 60));
+  let steps = '';
+  for (let i = 0; i < route.ids.length - 1; i++) {
+    const a = C.byId[route.ids[i]], b = C.byId[route.ids[i + 1]];
+    const d = Math.round(Math.hypot(a.x - b.x, a.y - b.y));
+    const up = fl(b) - fl(a);
+    steps += `<li>${up ? (up > 0 ? 'Go up to the ' : 'Go down to the ') + fname(b).toLowerCase() + ' · ' : 'Walk '}<b>${short(a.name)}</b> → <b>${short(b.name)}</b> (about ${Math.max(d, 1)} m)</li>`;
+  }
+  r.style.display = 'block';
+  r.innerHTML = `<h2>${m} m · about ${mins} min walk</h2><ol>${steps}</ol>`;
+}
+function showCard(p) {
+  sel = p;
+  const c = $('card');
+  c.className = 'show';
+  c.innerHTML = (p.photo ? `<img src="${p.photo}" alt="">` : '') +
+    `<div><h3>${p.name}</h3><p>${fname(p)}</p><div class="b"><button data-s="from">From here</button><button class="alt" data-s="to">To here</button></div></div>`;
+  c.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(b.dataset.s).value = p.id;
+    if ($('from').value !== $('to').value) $('go').onclick();
+  };
+  draw();
+}
+
+// ---------- touch: pan, pinch, tap ----------
+const ptr = new Map(); let down = null, lastDist = 0;
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); down = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false }; lastDist = 0; });
+svg.addEventListener('pointermove', e => {
+  if (!ptr.has(e.pointerId)) return;
+  const prev = ptr.get(e.pointerId), s = size(), ppm = s.w / vb.w;
+  ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptr.size === 1) {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+    vb.x -= (e.clientX - prev.x) / ppm; vb.y -= (e.clientY - prev.y) / ppm; draw();
+  } else if (ptr.size === 2) {
+    down.moved = true;
+    const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (lastDist) zoomAt(d / lastDist, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    lastDist = d;
   }
 });
-
-(function () {
-  const byId = {};
-  CAMPUS.places.forEach(p => (byId[p.id] = p));
-  CAMPUS.byId = byId;
-  const adj = {};
-  CAMPUS.edges.forEach(([a, b]) => {
-    const d = Math.hypot(byId[a].x - byId[b].x, byId[a].y - byId[b].y)
-      + 15 * Math.abs((byId[a].floor || 0) - (byId[b].floor || 0)); // stairs: 15 m per floor
-    (adj[a] = adj[a] || []).push([b, d]);
-    (adj[b] = adj[b] || []).push([a, d]);
+function up(e) {
+  const was = ptr.size; ptr.delete(e.pointerId); lastDist = 0;
+  if (was === 1 && down && !down.moved && Date.now() - down.t < 500) tap(e.clientX, e.clientY);
+}
+svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', e => { ptr.delete(e.pointerId); });
+svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, { x: e.clientX, y: e.clientY }); }, { passive: false });
+function tap(cx, cy) {
+  const s = size(), ppm = s.w / vb.w;
+  let best = null, bd = 18;
+  P.forEach(p => {
+    if (floor !== 'all' && fl(p) !== floor) return;
+    const d = Math.hypot((p.x - vb.x) * ppm + s.l - cx, (sy(p) - vb.y) * ppm + s.t - cy);
+    if (d < bd) { bd = d; best = p; }
   });
-  const R = Math.PI / 180;
-  CAMPUS.ll = p => {
-    const lat = CAMPUS.origin.lat + p.y / 111320;
-    return { lat, lon: CAMPUS.origin.lon + p.x / (111320 * Math.cos(lat * R)) };
-  };
-  CAMPUS.hav = (a, b, c, d) => {
-    const dl = (c - a) * R, dn = (d - b) * R;
-    const h = Math.sin(dl / 2) ** 2 + Math.cos(a * R) * Math.cos(c * R) * Math.sin(dn / 2) ** 2;
-    return 12742000 * Math.asin(Math.sqrt(h));
-  };
-  CAMPUS.bearing = (a, b, c, d) => {
-    const y = Math.sin((d - b) * R) * Math.cos(c * R);
-    const x = Math.cos(a * R) * Math.sin(c * R) - Math.sin(a * R) * Math.cos(c * R) * Math.cos((d - b) * R);
-    return (Math.atan2(y, x) / R + 360) % 360;
-  };
-  CAMPUS.nearest = (lat, lon) => {
-    let best = null;
-    CAMPUS.places.forEach(p => {
-      const q = CAMPUS.ll(p), d = CAMPUS.hav(lat, lon, q.lat, q.lon);
-      if (!best || d < best.d) best = { id: p.id, d };
-    });
-    return best;
-  };
-  // Shortest walking route (Dijkstra). Returns { ids:[...], dist } or null.
-  CAMPUS.route = (from, to) => {
-    const dist = {}, prev = {}, todo = new Set(CAMPUS.places.map(p => p.id));
-    CAMPUS.places.forEach(p => (dist[p.id] = Infinity));
-    dist[from] = 0;
-    while (todo.size) {
-      let u = null;
-      todo.forEach(i => { if (u === null || dist[i] < dist[u]) u = i; });
-      if (dist[u] === Infinity) break;
-      todo.delete(u);
-      if (u === to) break;
-      (adj[u] || []).forEach(([v, w]) => {
-        if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
-      });
-    }
-    if (dist[to] === Infinity) return null;
-    const ids = [to];
-    while (ids[0] !== from) ids.unshift(prev[ids[0]]);
-    return { ids, dist: dist[to] };
-  };
-})();
+  if (best) showCard(best);
+}
+window.addEventListener('resize', () => { fitIds(route ? route.ids : null); draw(); });
+fitIds(null); draw();
+</script>
+</body>
+</html>
