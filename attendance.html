@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students attendance · AJIET</title><link rel="stylesheet" href="style.css"><style>body:not(.fac) .fac-only{display:none}</style></head><body>
+<header><h1>Students attendance</h1><p>A J Institute of Engineering and Technology, Mangaluru</p></header>
+<nav><a href="index.html">Route map</a><a href="attendance.html">Attendance</a><a href="faculty.html">Faculty</a><a href="campus.html">Campus</a></nav>
+<main><section class="card fac-only"><h2>QR attendance</h2><p class="muted">Teacher shows a QR code. Students scan it and tap Present.</p><button type="button" onclick="location.href='qr-attendance.html'">Open QR attendance</button></section><p class="muted">Attendance is saved in the online database, so every student can see it on their own phone. Marking attendance needs the faculty password.</p>
+<section class="card fac-only"><h2>Mark attendance (faculty)</h2><label for="date">Date</label><input type="date" id="date"><label for="sub">Subject</label><select id="sub"></select><div id="roll"></div><button id="save">Save attendance</button><p id="msg" role="status"></p></section>
+<section class="card fac-only"><h2>Reset student's phone (faculty)</h2><p class="muted">Use this when a student gets a new phone. After reset, the next phone they mark attendance from becomes their phone.</p><label for="rsUsn">Student</label><select id="rsUsn"></select><button type="button" id="rsBtn">Reset phone</button><p id="rsMsg" role="status"></p></section>
+<section class="card"><h2>View my attendance (student)</h2><label for="usn">USN</label><select id="usn"></select><div id="mine"></div></section></main><script src="faculty-lock.js"></script><script src="data.js"></script><script src="qr-config.js"></script><script src="attendance.js"></script><script>
+STUDENTS.forEach(([u,n])=>rsUsn.add(new Option(u+" - "+n,u)));
+rsBtn.onclick=async()=>{
+  const u=rsUsn.value;
+  if(!confirm("Reset the registered phone for "+u+"?"))return;
+  try{
+    if(DB_URL){const r=await fetch(DB_URL+"/bind/"+u+".json",{method:"DELETE"});if(!r.ok)throw 0}
+    else{const t=DB.tree();if(t.bind)delete t.bind[u];localStorage.setItem("qr",JSON.stringify(t))}
+    rsMsg.textContent="Done. "+u+" can now register a new phone.";
+  }catch(e){rsMsg.textContent="Could not reach the database. Try again."}
+};
+</script></body></html>
